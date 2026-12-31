@@ -143,6 +143,27 @@ if (checkInstalled) {
 	}
 }
 
+// 6. 中英文 README 同步：都存在、互相链接、二级标题数相同、指向的相对链接相同
+const [enPath, zhPath] = ['README.md', 'README.zh-CN.md'].map((name) => join(root, name));
+if (!existsSync(enPath) || !existsSync(zhPath)) {
+	fail('README.md 和 README.zh-CN.md 必须都存在');
+} else {
+	const [en, zh] = [read(enPath), read(zhPath)];
+	if (!en.includes('](README.zh-CN.md)')) fail('README.md：缺少指向 README.zh-CN.md 的语言切换链接');
+	if (!zh.includes('](README.md)')) fail('README.zh-CN.md：缺少指向 README.md 的语言切换链接');
+	const headings = (text) => (text.match(/^## /gm) ?? []).length;
+	if (headings(en) !== headings(zh)) fail(`README.md 有 ${headings(en)} 个二级标题，README.zh-CN.md 有 ${headings(zh)} 个，两份要同步`);
+	const links = (text) =>
+		new Set(
+			[...text.matchAll(/\]\(([^)\s#]+)[^)]*\)/g)]
+				.map((m) => m[1])
+				.filter((target) => !/^(https?:|mailto:)/.test(target) && !target.startsWith('README')),
+		);
+	const [enLinks, zhLinks] = [links(en), links(zh)];
+	const onlyOne = [...enLinks].filter((l) => !zhLinks.has(l)).concat([...zhLinks].filter((l) => !enLinks.has(l)));
+	if (onlyOne.length) fail(`README.md 和 README.zh-CN.md 的相对链接不一致：${onlyOne.join('、')}`);
+}
+
 if (errors.length) {
 	for (const message of errors) console.error(`✗ ${message}`);
 	console.error(`\n${errors.length} 个问题`);

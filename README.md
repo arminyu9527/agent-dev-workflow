@@ -1,85 +1,89 @@
 # agent-dev-workflow
 
-两套给 coding agent 用的开发流程，用 Agent Skills 格式写成，取 Matt Pocock 的 [skills](https://github.com/mattpocock/skills) 和 poteto 的 [pstack](https://github.com/backnotprop/pstack) 两家之长：
+English | [简体中文](README.zh-CN.md)
 
-| 入口 | 用在哪 | 最大的风险 | 主线思路 |
+Two development workflows for coding agents, written as Agent Skills. They combine the strengths of Matt Pocock's [skills](https://github.com/mattpocock/skills) and poteto's [pstack](https://github.com/backnotprop/pstack):
+
+| Entry point | Use it for | Biggest risk | Approach |
 |---|---|---|---|
-| `/skill:new-project` | 从零开始的项目 | 方向错、地基歪，最早的代码会被后面所有代码照抄 | 先对齐、先打地基，再写功能（Matt 为主） |
-| `/skill:maintain` | 已有的项目 | 改坏看不见的东西 | 先拿证据，再小步改，每步验证（pstack 为主） |
+| `/skill:new-project` | Projects that start from scratch | A wrong direction or a shaky foundation: every later line of code copies the earliest code | Align first and lay the foundation, then build features (mostly Matt) |
+| `/skill:maintain` | Existing projects | Breaking things you can't see | Get evidence first, then change in small, verified steps (mostly pstack) |
 
-两个入口共用一份约定、原则和收尾步骤：[`skills/dev-workflow`](skills/dev-workflow/SKILL.md)。
+Both entry points share one set of conventions, principles, and close-out steps: [`skills/dev-workflow`](skills/dev-workflow/SKILL.md).
 
-在 [pi](https://github.com/earendil-works/pi) 上编写和测试。skill 装在 `~/.agents/skills`，Codex、OpenCode 等读同一个目录的 agent 也能用。
+Written and tested on [pi](https://github.com/earendil-works/pi). The skills install into `~/.agents/skills`, which Codex, OpenCode, and other agents also read. The skill files and the detailed docs under `docs/` are written in Chinese.
 
-> 如果你是 agent：先读 [AGENTS.md](AGENTS.md)。
+> If you are an agent, read [AGENTS.md](AGENTS.md) first.
 
-## 快速开始
+## Quick start
 
-需要 git 和 Node.js 18 以上。
+Requires git and Node.js 18 or later.
 
 ```bash
 git clone https://github.com/arminyu9527/agent-dev-workflow.git ~/Projects/agent-dev-workflow
 cd ~/Projects/agent-dev-workflow
-./scripts/install.sh                  # 装 35 个依赖 skill，再把本仓库的 3 个 skill 链接进 ~/.agents/skills
-node scripts/check.mjs --installed    # 检查装得对不对
+./scripts/install.sh                  # installs 35 dependency skills, then links this repo's 3 skills into ~/.agents/skills
+node scripts/check.mjs --installed    # checks the installation
 ```
 
-然后在项目目录里打开 agent：
+Then open your agent in a project directory:
 
 ```text
-/skill:new-project 一个给自己用的记账 Web 应用     # 新项目：每开始一个阶段运行一次
-/skill:maintain                                    # 旧项目：只做接手盘点
-/skill:maintain 首页切换分类后列表不刷新            # 旧项目：盘点后按任务类型走对应步骤
+/skill:new-project a personal expense-tracking web app      # new project: run once at the start of each phase
+/skill:maintain                                              # existing project: onboarding audit only
+/skill:maintain the post list doesn't refresh after I switch categories   # existing project: audit, then the steps for this task type
 ```
 
-入口每次都从仓库里的实际文件判断进度，所以换了会话也能接着走。到了需要你决定的地方，它会给出完整命令，并说明在当前会话还是新会话里运行，然后停下等你。
+Each run works out the current progress from the files in the repository, so you can pick up where you left off in a new session. When a step needs you, the agent gives you the full command, says whether to run it in the current session or a new one, and stops.
 
-## 两套流程一览
+## The two workflows at a glance
 
-**新项目**（详见 [docs/new-project.md](docs/new-project.md)）
+**New project** (details in [docs/new-project.md](docs/new-project.md))
 
 ```text
-阶段 1 定方向    配置 → 对齐目标 → 视觉方向（prototype）→ 难撤回的选型（ADR）
-阶段 2 打地基    数据和模块 → 护栏（CI、pre-commit、lint）→ UI 地基 → 给 agent 的文档 → walking skeleton
-阶段 3 第一批功能 拆 ticket → 范例 ticket（你盯着做）→ 验证 skill → 其余 ticket
-阶段 4 持续收紧  retro、correct、维护验证 skill、架构检查
+Phase 1  Direction       setup → align on goals → visual direction (prototype) → hard-to-reverse choices (ADRs)
+Phase 2  Foundation      data and modules → guardrails (CI, pre-commit, lint) → UI foundation → docs for agents → walking skeleton
+Phase 3  First features  split into tickets → example ticket (you watch closely) → verification skill → remaining tickets
+Phase 4  Tighten         retro, correct, keep the verification skill current, architecture review
 ```
 
-**维护旧项目**（详见 [docs/maintain.md](docs/maintain.md)）
+**Maintain an existing project** (details in [docs/maintain.md](docs/maintain.md))
 
 ```text
-接手盘点    skill 配置、护栏、验证 skill、反复出现的错误、给 agent 的文档、领域术语
-任务分类    bug | 小需求 | 重构 | 高风险 | 性能 | 外部 issue | 大迁移 | 改 UI
-收尾        证明 → commit → review → PR → 回顾
+Onboarding audit  skill setup, guardrails, verification skill, recurring mistakes, docs for agents, domain glossary
+Task routing      bug | small change | refactor | high risk | performance | external issue | large migration | UI change
+Close-out         prove → commit → review → PR → retro
 ```
 
-## 文档
+## Documentation
 
-| 文档 | 内容 |
+The docs under `docs/` are in Chinese.
+
+| Doc | Contents |
 |---|---|
-| [docs/install.md](docs/install.md) | 安装、检查、更新、卸载，以及在其他 harness 里使用 |
-| [docs/skills.md](docs/skills.md) | 用到的全部 38 个 skill：来源、调用方式、在哪一步用、作用 |
-| [docs/new-project.md](docs/new-project.md) | 新项目流程：13 步的完成标志、谁来做、示例 |
-| [docs/maintain.md](docs/maintain.md) | 维护流程：盘点项、8 类任务的做法、示例 |
-| [docs/design.md](docs/design.md) | 为什么这样设计：哪些来自 Matt、哪些来自 pstack，以及已知的缺口 |
-| [AGENTS.md](AGENTS.md) | 修改本仓库时要遵守的规则 |
+| [docs/install.md](docs/install.md) | Install, check, update, uninstall, and use with other harnesses |
+| [docs/skills.md](docs/skills.md) | All 38 skills: source, how each one is invoked, which step uses it, what it does |
+| [docs/new-project.md](docs/new-project.md) | The new-project workflow: completion markers for all 13 steps, who does each step, an example run |
+| [docs/maintain.md](docs/maintain.md) | The maintenance workflow: audit items, how each of the 8 task types is handled, example runs |
+| [docs/design.md](docs/design.md) | Why it works this way: what comes from Matt, what comes from pstack, and the known gaps |
+| [AGENTS.md](AGENTS.md) | Rules for agents that modify this repository |
 
-## 仓库结构
+## Repository layout
 
 ```text
 skills/
-  dev-workflow/     共用约定、8 条原则、每个任务的收尾
-  new-project/      新项目入口
-  maintain/         维护入口，以及 8 类任务的分支文件（BUG.md、REFACTOR.md 等）
-docs/               给人看的说明
+  dev-workflow/     shared conventions, 8 principles, close-out steps
+  new-project/      the new-project entry point
+  maintain/         the maintenance entry point, plus one file per task type (BUG.md, REFACTOR.md, and so on)
+docs/               explanations for humans (Chinese)
 scripts/
-  install.sh        安装依赖和本仓库的 skill
-  check.mjs         检查 skill、文档和本机安装是否一致
+  install.sh        installs the dependency skills and this repo's skills
+  check.mjs         checks that the skills, the docs, and the local installation agree
 ```
 
-## 致谢
+## Credits
 
-- [Matt Pocock 的 skills](https://github.com/mattpocock/skills)：grilling、共享语言（GLOSSARY.md）、深模块、spec 和 ticket、两条线的 code review、retro，以及写给 agent 的文档的方法。
-- [pstack](https://github.com/backnotprop/pstack)（poteto，原版在 [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack)）：在真实产物上验证、把教训变成结构、验证 skill、影响范围分析、性能数字审查，以及 bug 修复、重构、性能的做法。
+- [Matt Pocock's skills](https://github.com/mattpocock/skills): grilling, a shared language (`GLOSSARY.md`), deep modules, specs and tickets, two-axis code review, retros, and how to write documents for agents.
+- [pstack](https://github.com/backnotprop/pstack) by poteto (the original lives in [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack)): verifying against the real artifact, encoding lessons in structure, verification skills, blast-radius analysis, vetting performance numbers, and the playbooks for bug fixes, refactors, and performance work.
 
-本仓库只包含自己写的 skill 和文档，依赖的 skill 由 `install.sh` 从上游安装。
+This repository contains only its own skills and docs. `install.sh` installs the dependency skills from upstream.
