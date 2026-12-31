@@ -91,3 +91,5 @@
 - `/skill:maintain` 在一个 Next.js 博客里：正确盘点出缺 skill 配置、缺 CI、缺验证 skill、缺规则对照表，已有 `GLOSSARY.md`；没有给任务，所以盘点完就停，没有改动任何文件。
 
 `scripts/check.mjs` 在一份故意改坏的副本上，查出了全部 5 类问题：链接失效、破折号、清单和分类不一致、引用了不存在的 skill、用"调用 skill"去调只能由用户触发的 skill。
+
+安装脚本：从 GitHub 克隆到一个干净的 HOME，运行 `./scripts/install.sh`，38 个 skill 全部装好，`check.mjs --installed` 通过；`--copy` 模式同样通过。
