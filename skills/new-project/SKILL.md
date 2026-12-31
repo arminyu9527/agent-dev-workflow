@@ -2,6 +2,7 @@
 name: new-project
 description: 新项目的 agent 开发流程。每开始一个阶段就运行一次：它先判断项目进度，再给出下一步。
 argument-hint: "项目想法或当前问题（可空）"
+license: MIT
 disable-model-invocation: true
 ---
 

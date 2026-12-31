@@ -85,3 +85,7 @@ scripts/
 - [pstack](https://github.com/backnotprop/pstack)（poteto，原版在 [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack)）：在真实产物上验证、把教训变成结构、验证 skill、影响范围分析、性能数字审查，以及 bug 修复、重构、性能的做法。
 
 本仓库只包含自己写的 skill 和文档，依赖的 skill 由 `install.sh` 从上游安装。
+
+## 许可证
+
+[MIT](LICENSE)

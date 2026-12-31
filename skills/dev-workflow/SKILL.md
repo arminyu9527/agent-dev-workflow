@@ -1,6 +1,7 @@
 ---
 name: dev-workflow
 description: new-project 和 maintain 共用的约定、原则和收尾步骤。由这两个 skill 读取，一般不需要单独运行。
+license: MIT
 disable-model-invocation: true
 ---
 

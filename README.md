@@ -87,3 +87,7 @@ scripts/
 - [pstack](https://github.com/backnotprop/pstack) by poteto (the original lives in [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack)): verifying against the real artifact, encoding lessons in structure, verification skills, blast-radius analysis, vetting performance numbers, and the playbooks for bug fixes, refactors, and performance work.
 
 This repository contains only its own skills and docs. `install.sh` installs the dependency skills from upstream.
+
+## License
+
+[MIT](LICENSE)

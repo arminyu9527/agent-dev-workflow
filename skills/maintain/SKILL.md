@@ -2,6 +2,7 @@
 name: maintain
 description: 维护已有项目的 agent 开发流程：先做接手盘点，再按任务类型（bug、小需求、重构、高风险改动、性能、外部 issue、大迁移、改 UI）走对应步骤。
 argument-hint: "要做的任务（可空：只做盘点）"
+license: MIT
 disable-model-invocation: true
 ---
 
