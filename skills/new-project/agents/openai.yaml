@@ -1,0 +1,5 @@
+interface:
+  display_name: "New Project"
+  short_description: "新项目的 agent 开发流程"
+policy:
+  allow_implicit_invocation: false
